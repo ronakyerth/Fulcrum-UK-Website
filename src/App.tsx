@@ -23,7 +23,6 @@ export default function App() {
   const [adminLoginOpen, setAdminLoginOpen] = useState(false);
   const [adminDashboardOpen, setAdminDashboardOpen] = useState(false);
   const [adminToken, setAdminToken] = useState<string>(() => localStorage.getItem('admin_token') || '');
-  const [videoReady, setVideoReady] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const handleAdminLogin = (token: string) => {
@@ -51,15 +50,14 @@ export default function App() {
     video.muted = true;
     const playVideo = () => {
       video.play().catch(() => {});
-      setVideoReady(true);
     };
-    if (video.readyState >= 3) {
+    if (video.readyState >= 2) {
       playVideo();
     } else {
-      video.addEventListener('canplay', playVideo, { once: true });
+      video.addEventListener('loadeddata', playVideo, { once: true });
     }
     return () => {
-      video.removeEventListener('canplay', playVideo);
+      video.removeEventListener('loadeddata', playVideo);
     };
   }, []);
 
@@ -149,12 +147,6 @@ export default function App() {
         {/* Hero Section */}
         <section id="home" className="relative min-h-screen flex items-center overflow-hidden bg-zinc-950 pt-24">
           <div className="absolute inset-0 z-0">
-            <img
-              src="https://storage.googleapis.com/fulcrum_mobility_website/Homepage%20Vision.png"
-              alt=""
-              fetchPriority="high"
-              className="absolute inset-0 w-full h-full object-cover opacity-70"
-            />
             <video
               ref={videoRef}
               autoPlay
@@ -164,7 +156,8 @@ export default function App() {
               preload="auto"
               disablePictureInPicture
               disableRemotePlayback
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${videoReady ? 'opacity-70' : 'opacity-0'}`}
+              poster="https://storage.googleapis.com/fulcrum_mobility_website/Homepage%20Vision.png"
+              className="w-full h-full object-cover opacity-70"
             >
               <source src="https://storage.googleapis.com/fulcrum_mobility_website/V1%20Hero%20Video.mp4" type="video/mp4" />
             </video>
