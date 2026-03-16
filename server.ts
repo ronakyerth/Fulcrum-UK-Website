@@ -12,7 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const IS_PROD = process.env.NODE_ENV === 'production';
 const PORT = IS_PROD ? (parseInt(process.env.PORT || '5000')) : 3001;
-const HOST = IS_PROD ? '0.0.0.0' : 'localhost';
+const HOST = '0.0.0.0';
 
 const ADMIN_EMAIL = 'ronak.desai@yerthmotors.com';
 const ADMIN_PASSWORD = 'Yerth123#';
@@ -35,9 +35,16 @@ let useJsonStorage = false;
 const jsonStoragePath = path.join(__dirname, 'submissions.json');
 
 async function initDb() {
-  if (process.env.DATABASE_URL) {
+  const dbUrl = process.env.DATABASE_URL || '';
+  const isHeliumDb = dbUrl.includes('@helium');
+  const canUsePostgres = dbUrl && !(IS_PROD && isHeliumDb);
+
+  if (canUsePostgres) {
     try {
-      const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+      const pool = new pg.Pool({
+        connectionString: dbUrl,
+        connectionTimeoutMillis: 5000,
+      });
       await pool.query('SELECT 1');
       db = {
         query: (sql: string, params?: any[]) => pool.query(sql, params)
