@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Menu, X, ChevronRight, Zap, Shield, Globe, Cpu, ArrowRight, Mail, MapPin, Phone, Linkedin, Award, Factory, GraduationCap, TrendingUp, CheckCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { PolicyModal } from './components/PolicyModal';
 
 const navLinks = [
   { name: 'HOME', href: '#home' },
@@ -15,6 +16,7 @@ export default function App() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [activePolicy, setActivePolicy] = useState<'privacy' | 'terms' | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -319,7 +321,7 @@ export default function App() {
                     </p>
                   </div>
                   <p className="text-zinc-400 text-base leading-relaxed">
-                    Ashish leads product vision and strategic partnerships, bringing decades of experience in mobility innovation and regulatory compliance. His expertise in OEM strategy and deep understanding of UK/EU market dynamics drives Fulcrum's focus on scalable, commercially viable vehicle platforms.
+                    Ashish leads product vision and strategic partnerships, combining decades of mobility innovation experience with expertise in AI-integrated vehicle systems and computer-aided engineering. His specialisation in artificial intelligence applications, coupled with rigorous Customer Acquisition Cost (CAC) optimisation and deep UK/EU market understanding, drives Fulcrum's development of scalable, commercially viable electric two-wheeler platforms that balance advanced technology with accessible pricing.
                   </p>
                 </div>
               </div>
@@ -353,7 +355,7 @@ export default function App() {
                     </p>
                   </div>
                   <p className="text-zinc-400 text-base leading-relaxed">
-                    Imran oversees engineering excellence and operational execution, with extensive experience in automotive business development and cross-functional operations. His strategic approach ensures innovation translates into reliable, scalable production systems that deliver consistent quality.
+                    Imran is a global mobility leader with over 25 years of experience building future-ready transportation platforms across international markets. Recognized for driving innovation, R&D and scaling business across international markets. Proven track record in developing and leading 50+ products over 25+ vehicles platforms, across 2,3,4 wheelers vehicles.
                   </p>
                 </div>
               </div>
@@ -817,14 +819,20 @@ export default function App() {
           </div>
           
           <div className="pt-8 border-t border-zinc-900 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-zinc-600">
-            <p>© 2025 Fulcrum Mobility Limited. All rights reserved.</p>
+            <p>© 2026 Fulcrum Mobility Limited. All rights reserved.</p>
             <div className="flex gap-6">
-              <a href="#" className="hover:text-zinc-300 transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-zinc-300 transition-colors">Terms of Service</a>
+              <a href="#privacy" onClick={(e) => { e.preventDefault(); setActivePolicy('privacy'); }} className="hover:text-zinc-300 transition-colors">Privacy Policy</a>
+              <a href="#terms" onClick={(e) => { e.preventDefault(); setActivePolicy('terms'); }} className="hover:text-zinc-300 transition-colors">Terms of Service</a>
             </div>
           </div>
         </div>
       </footer>
+
+      <PolicyModal 
+        isOpen={!!activePolicy} 
+        type={activePolicy} 
+        onClose={() => setActivePolicy(null)} 
+      />
     </div>
   );
 }
