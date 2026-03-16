@@ -17,28 +17,58 @@ const HOST = IS_PROD ? '0.0.0.0' : 'localhost';
 const ADMIN_EMAIL = 'ronak.desai@yerthmotors.com';
 const ADMIN_PASSWORD = 'Yerth123#';
 
-if (!process.env.DATABASE_URL) {
-  throw new Error('DATABASE_URL environment variable is not set.');
-}
+type Submission = {
+  id: number;
+  full_name: string;
+  organisation: string;
+  email: string;
+  contact_number: string;
+  interests: string;
+  message: string;
+  privacy_accepted: boolean;
+  contact_consent: boolean;
+  submitted_at: string;
+};
 
-const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+let db: { query: (sql: string, params?: any[]) => Promise<any> } | null = null;
+let useJsonStorage = false;
+const jsonStoragePath = path.join(__dirname, 'submissions.json');
 
 async function initDb() {
-  await pool.query(`
-    CREATE TABLE IF NOT EXISTS submissions (
-      id SERIAL PRIMARY KEY,
-      full_name TEXT NOT NULL,
-      organisation TEXT,
-      email TEXT NOT NULL,
-      contact_number TEXT,
-      interests TEXT,
-      message TEXT NOT NULL,
-      privacy_accepted BOOLEAN NOT NULL DEFAULT FALSE,
-      contact_consent BOOLEAN NOT NULL DEFAULT FALSE,
-      submitted_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-    )
-  `);
-  console.log('Database ready.');
+  if (process.env.DATABASE_URL) {
+    try {
+      const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+      await pool.query('SELECT 1');
+      db = {
+        query: (sql: string, params?: any[]) => pool.query(sql, params)
+      };
+      console.log('Connected to PostgreSQL.');
+      
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS submissions (
+          id SERIAL PRIMARY KEY,
+          full_name TEXT NOT NULL,
+          organisation TEXT,
+          email TEXT NOT NULL,
+          contact_number TEXT,
+          interests TEXT,
+          message TEXT NOT NULL,
+          privacy_accepted BOOLEAN NOT NULL DEFAULT FALSE,
+          contact_consent BOOLEAN NOT NULL DEFAULT FALSE,
+          submitted_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )
+      `);
+      return;
+    } catch (err) {
+      console.log('PostgreSQL unavailable, falling back to JSON storage.');
+    }
+  }
+  
+  useJsonStorage = true;
+  if (!fs.existsSync(jsonStoragePath)) {
+    fs.writeFileSync(jsonStoragePath, JSON.stringify({ submissions: [], nextId: 1 }));
+  }
+  console.log('Using JSON file storage at ' + jsonStoragePath);
 }
 
 const sessions = new Set<string>();
@@ -54,6 +84,42 @@ function requireAuth(req: express.Request, res: express.Response, next: express.
     return;
   }
   next();
+}
+
+async function saveSubmission(data: Omit<Submission, 'id' | 'submitted_at'>): Promise<number> {
+  const submission: Submission = {
+    id: 0,
+    ...data,
+    submitted_at: new Date().toISOString()
+  };
+
+  if (useJsonStorage) {
+    const storage = JSON.parse(fs.readFileSync(jsonStoragePath, 'utf8'));
+    submission.id = storage.nextId++;
+    storage.submissions.push(submission);
+    fs.writeFileSync(jsonStoragePath, JSON.stringify(storage, null, 2));
+    return submission.id;
+  } else {
+    const result = await db!.query(
+      `INSERT INTO submissions (full_name, organisation, email, contact_number, interests, message, privacy_accepted, contact_consent)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
+      [data.full_name, data.organisation, data.email, data.contact_number, data.interests, data.message,
+       data.privacy_accepted, data.contact_consent]
+    );
+    return result.rows[0].id;
+  }
+}
+
+async function getSubmissions(): Promise<Submission[]> {
+  if (useJsonStorage) {
+    const storage = JSON.parse(fs.readFileSync(jsonStoragePath, 'utf8'));
+    return storage.submissions.sort((a: Submission, b: Submission) => 
+      new Date(b.submitted_at).getTime() - new Date(a.submitted_at).getTime()
+    );
+  } else {
+    const result = await db!.query('SELECT * FROM submissions ORDER BY submitted_at DESC');
+    return result.rows;
+  }
 }
 
 const app = express();
@@ -75,13 +141,17 @@ app.post('/api/contact', async (req, res) => {
   }
   try {
     const interestsStr = Array.isArray(interests) ? interests.join('; ') : (interests || '');
-    const result = await pool.query(
-      `INSERT INTO submissions (full_name, organisation, email, contact_number, interests, message, privacy_accepted, contact_consent)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
-      [full_name, organisation || '', email, contact_number || '', interestsStr, message,
-       !!privacy_accepted, !!contact_consent]
-    );
-    res.json({ success: true, id: result.rows[0].id });
+    const id = await saveSubmission({
+      full_name,
+      organisation: organisation || '',
+      email,
+      contact_number: contact_number || '',
+      interests: interestsStr,
+      message,
+      privacy_accepted: !!privacy_accepted,
+      contact_consent: !!contact_consent
+    });
+    res.json({ success: true, id });
   } catch (err) {
     console.error('Error saving submission:', err);
     res.status(500).json({ error: 'Database error' });
@@ -107,8 +177,8 @@ app.post('/api/admin/logout', requireAuth, (req, res) => {
 
 app.get('/api/admin/submissions', requireAuth, async (req, res) => {
   try {
-    const result = await pool.query('SELECT * FROM submissions ORDER BY submitted_at DESC');
-    res.json(result.rows);
+    const rows = await getSubmissions();
+    res.json(rows);
   } catch (err) {
     console.error('Error fetching submissions:', err);
     res.status(500).json({ error: 'Database error' });
@@ -117,8 +187,7 @@ app.get('/api/admin/submissions', requireAuth, async (req, res) => {
 
 app.get('/api/admin/submissions/csv', requireAuth, async (req, res) => {
   try {
-    const result = await pool.query('SELECT * FROM submissions ORDER BY submitted_at DESC');
-    const rows = result.rows;
+    const rows = await getSubmissions();
     const headers = ['ID', 'Full Name', 'Organisation', 'Email', 'Contact Number', 'Interests', 'Message', 'Privacy Accepted', 'Contact Consent', 'Submitted At'];
     const escape = (v: unknown) => {
       const s = String(v ?? '');
@@ -126,7 +195,7 @@ app.get('/api/admin/submissions/csv', requireAuth, async (req, res) => {
     };
     const lines = [
       headers.join(','),
-      ...rows.map((r: Record<string, unknown>) => [
+      ...rows.map((r: Submission) => [
         r.id, r.full_name, r.organisation, r.email, r.contact_number,
         r.interests, r.message,
         r.privacy_accepted ? 'Yes' : 'No',
@@ -158,6 +227,6 @@ initDb().then(() => {
     console.log(`Server running on http://${HOST}:${PORT} [${IS_PROD ? 'production' : 'development'}]`);
   });
 }).catch(err => {
-  console.error('Failed to initialise database:', err);
+  console.error('Failed to initialise:', err);
   process.exit(1);
 });
