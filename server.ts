@@ -17,9 +17,7 @@ const HOST = IS_PROD ? '0.0.0.0' : 'localhost';
 const ADMIN_EMAIL = 'ronak.desai@yerthmotors.com';
 const ADMIN_PASSWORD = 'Yerth123#';
 
-const DB_PATH = IS_PROD
-  ? path.join('/tmp', 'submissions.db')
-  : path.join(__dirname, 'submissions.db');
+const DB_PATH = path.join(__dirname, 'submissions.db');
 
 const db = new Database(DB_PATH);
 
