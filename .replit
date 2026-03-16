@@ -69,7 +69,6 @@ localPort = 5054
 externalPort = 4200
 
 [deployment]
-deploymentTarget = "static"
+deploymentTarget = "cloudrun"
 build = ["npm", "run", "build"]
-publicDir = "dist"
 run = ["npm", "run", "start"]
