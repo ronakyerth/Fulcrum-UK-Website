@@ -714,14 +714,6 @@ export default function App() {
                   loading="lazy"
                   decoding="async"
                 />
-                <div className="relative mt-6 bg-zinc-900/95 backdrop-blur-md transform-gpu p-6 rounded-2xl border border-zinc-800 z-20 shadow-2xl">
-                  <div className="flex items-center gap-4 mb-2">
-                    <div className="w-3 h-3 rounded-full bg-brand-500 animate-pulse"></div>
-                    <span className="font-mono text-sm text-brand-400">SYSTEM_ACTIVE</span>
-                  </div>
-                  <p className="text-xs text-zinc-400 font-mono">Simulation-Driven Development</p>
-                  <p className="text-xs text-zinc-500 font-mono mt-1">CAE | FEA | CFD | MBD | NVH</p>
-                </div>
               </div>
             </div>
           </div>
