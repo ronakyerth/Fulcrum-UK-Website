@@ -20,11 +20,20 @@ export default function App() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.play().catch(error => {
-        console.error("Video autoplay failed:", error);
-      });
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    const playVideo = () => {
+      video.play().catch(() => {});
+    };
+    if (video.readyState >= 2) {
+      playVideo();
+    } else {
+      video.addEventListener('loadeddata', playVideo, { once: true });
     }
+    return () => {
+      video.removeEventListener('loadeddata', playVideo);
+    };
   }, []);
 
   useEffect(() => {
@@ -49,6 +58,8 @@ export default function App() {
               src="https://storage.googleapis.com/fulcrum_mobility_website/Transparent%20Fulcrum%20Logo.png" 
               alt="Fulcrum Mobility Logo" 
               className="h-16 sm:h-20 md:h-24 w-auto object-contain object-left"
+              loading="eager"
+              fetchPriority="high"
             />
             <span className="font-display font-bold text-2xl tracking-wide text-white">
               FULCRUM <span className="text-brand-500">MOBILITY</span>
@@ -120,9 +131,6 @@ export default function App() {
               preload="auto"
               disablePictureInPicture
               disableRemotePlayback
-              onCanPlay={(e) => {
-                e.currentTarget.play().catch(() => {});
-              }}
               poster="https://storage.googleapis.com/fulcrum_mobility_website/Homepage%20Vision.png"
               className="w-full h-full object-cover opacity-70"
             >
