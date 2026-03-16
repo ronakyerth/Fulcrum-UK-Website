@@ -687,7 +687,6 @@ export default function App() {
             <div className="grid md:grid-cols-2 gap-16 items-center">
               <div>
                 <h2 className="text-brand-500 font-medium tracking-widest uppercase text-sm mb-3">Innovation</h2>
-                <h3 className="text-4xl md:text-5xl font-display font-semibold mb-6">Where Engineering Discipline Meets Visionary Design</h3>
                 
                 <div className="space-y-8">
                   {[
