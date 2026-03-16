@@ -50,6 +50,9 @@ export default function App() {
               alt="Fulcrum Mobility Logo" 
               className="h-16 sm:h-20 md:h-24 w-auto object-contain object-left"
             />
+            <span className="font-display font-bold text-2xl tracking-wide text-white">
+              FULCRUM <span className="text-brand-500">MOBILITY</span>
+            </span>
           </a>
 
           {/* Desktop Nav */}
@@ -149,8 +152,8 @@ export default function App() {
                   EXPLORE THE TECH
                   <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                 </a>
-                <a href="#leadership" className="px-8 py-4 bg-transparent border border-zinc-500 text-white font-semibold text-sm tracking-wider uppercase rounded-sm hover:bg-zinc-800 transition-colors">
-                  MEET THE TEAM
+                <a href="#contact" className="px-8 py-4 bg-transparent border border-zinc-500 text-white font-semibold text-sm tracking-wider uppercase rounded-sm hover:bg-zinc-800 transition-colors">
+                  GET IN TOUCH
                 </a>
               </div>
             </motion.div>
@@ -321,7 +324,7 @@ export default function App() {
                     </p>
                   </div>
                   <p className="text-zinc-400 text-base leading-relaxed">
-                    Ashish leads product vision and strategic partnerships, combining decades of mobility innovation experience with expertise in AI-integrated vehicle systems and computer-aided engineering. His specialisation in artificial intelligence applications, coupled with rigorous Customer Acquisition Cost (CAC) optimisation and deep UK/EU market understanding, drives Fulcrum's development of scalable, commercially viable electric two-wheeler platforms that balance advanced technology with accessible pricing.
+                    Ashish leads product vision and strategic partnerships, combining decades of mobility innovation experience with expertise in AI-integrated vehicle systems and computer-aided engineering. Expert in reviving Heritage brands. His specialisation in artificial intelligence applications, coupled with rigorous Customer Acquisition Cost (CAC) optimisation and deep UK/EU market understanding, drives Fulcrum's development of scalable, commercially viable electric two-wheeler platforms that balance advanced technology with accessible pricing.
                   </p>
                 </div>
               </div>
@@ -355,7 +358,7 @@ export default function App() {
                     </p>
                   </div>
                   <p className="text-zinc-400 text-base leading-relaxed">
-                    Imran is a global mobility leader with over 25 years of experience building future-ready transportation platforms across international markets. Recognized for driving innovation, R&D and scaling business across international markets. Proven track record in developing and leading 50+ products over 25+ vehicles platforms, across 2,3,4 wheelers vehicles.
+                    Imran leads engineering and operations at Fulcrum Mobility, bringing 30+ years of global experience developing 50+ products across 25+ vehicle platforms spanning two, three, and four-wheelers. At Fulcrum, he oversees end-to-end programme delivery—from R&D and manufacturing strategy to supply chain optimisation—ensuring our electric two-wheeler concepts become scalable, commercially successful solutions for UK and EU markets.
                   </p>
                 </div>
               </div>
@@ -377,24 +380,49 @@ export default function App() {
                   </h3>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {[
-                    { name: 'APC 16 - eBSA', tags: ['Planning', 'Design'] },
+                    { 
+                      isMulti: true,
+                      items: [
+                        { name: 'APC16-eBSA', tags: ['Planning', 'Design'] },
+                        { name: 'eBSA', tags: ['Development', 'Industrialization'] }
+                      ]
+                    },
                     { name: 'BSA Goldstar', tags: ['Development', 'Engineering', 'Industrialization', 'Launch', 'Distribution'] },
-                    { name: 'eBSA', tags: ['Development', 'Industrialization'] },
                     { name: 'BSA Bantam 350', tags: ['Development', 'Engineering', 'Industrialization', 'Launch', 'Distribution'] },
                     { name: 'BSA Scrambler 650', tags: ['Development', 'Engineering', 'Industrialization', 'Launch', 'Distribution'] },
                   ].map((project, i) => (
                     <div key={i} className="bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-6 hover:border-brand-500/50 transition-colors flex flex-col justify-center">
-                      <h4 className="text-xl font-display font-medium text-white mb-4">{project.name}</h4>
-                      <div className="flex flex-wrap items-center gap-2 text-sm">
-                        {project.tags.map((tag, j) => (
-                          <div key={j} className="flex items-center gap-2">
-                            <span className="text-zinc-300">{tag}</span>
-                            {j < project.tags.length - 1 && <span className="text-brand-500/60 font-bold">|</span>}
+                      {project.isMulti ? (
+                        <div className="space-y-6">
+                          {project.items?.map((sub, k) => (
+                            <div key={k}>
+                              <h4 className="text-xl font-display font-medium text-white mb-2">{sub.name}</h4>
+                              <div className="flex flex-wrap items-center gap-2 text-sm">
+                                {sub.tags.map((tag, j) => (
+                                  <div key={j} className="flex items-center gap-2">
+                                    <span className="text-zinc-300">{tag}</span>
+                                    {j < sub.tags.length - 1 && <span className="text-brand-500/60 font-bold">|</span>}
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <>
+                          <h4 className="text-xl font-display font-medium text-white mb-4">{project.name}</h4>
+                          <div className="flex flex-wrap items-center gap-2 text-sm">
+                            {project.tags?.map((tag, j) => (
+                              <div key={j} className="flex items-center gap-2">
+                                <span className="text-zinc-300">{tag}</span>
+                                {j < project.tags.length - 1 && <span className="text-brand-500/60 font-bold">|</span>}
+                              </div>
+                            ))}
                           </div>
-                        ))}
-                      </div>
+                        </>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -487,7 +515,7 @@ export default function App() {
                       <h4 className="text-xl font-display font-semibold text-white">iNetic, Denchi Group, GL Tech</h4>
                     </div>
                   </div>
-                  <p className="text-zinc-400 text-base leading-relaxed">iNetic for Motors & Controllers, Denchi Group for Battery & BMS, GL Tech for Controlled Strategies.</p>
+                  <p className="text-zinc-400 text-base leading-relaxed">iNetic for Motors & Controllers, Denchi Group for Battery & BMS, GL Tech for Power Electronics & control.</p>
                 </div>
               </div>
 
@@ -611,10 +639,6 @@ export default function App() {
                     decoding="async"
                   />
                 </div>
-                <div className="absolute -bottom-8 -left-8 bg-white dark:bg-zinc-900 p-8 rounded-3xl shadow-xl border border-zinc-100 dark:border-zinc-800 max-w-xs hidden md:block">
-                  <p className="font-display text-xl font-medium text-zinc-900 dark:text-white mb-2">Strategic Backing</p>
-                  <p className="text-base text-zinc-500 dark:text-zinc-400 leading-relaxed">Headquartered in the UK with strategic backing from Falkyn Global, accelerating the transition to electric mobility.</p>
-                </div>
               </div>
             </div>
           </div>
@@ -650,14 +674,14 @@ export default function App() {
               <div className="relative mt-8 md:mt-0">
                 <div className="aspect-square rounded-full bg-gradient-to-tr from-brand-900/40 to-transparent absolute -inset-4 blur-3xl transform-gpu"></div>
                 <img 
-                  src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=2070&auto=format&fit=crop" 
+                  src="https://storage.googleapis.com/fulcrum_mobility_website/Tech%20Section%20image.png" 
                   alt="Innovation Detail" 
                   className="rounded-3xl relative z-10 border border-zinc-800 w-full"
                   referrerPolicy="no-referrer"
                   loading="lazy"
                   decoding="async"
                 />
-                <div className="absolute -bottom-6 left-4 right-4 md:bottom-8 md:-left-8 bg-zinc-900/95 backdrop-blur-md transform-gpu p-6 rounded-2xl border border-zinc-800 z-20 shadow-2xl">
+                <div className="relative mt-6 bg-zinc-900/95 backdrop-blur-md transform-gpu p-6 rounded-2xl border border-zinc-800 z-20 shadow-2xl">
                   <div className="flex items-center gap-4 mb-2">
                     <div className="w-3 h-3 rounded-full bg-brand-500 animate-pulse"></div>
                     <span className="font-mono text-sm text-brand-400">SYSTEM_ACTIVE</span>
@@ -690,7 +714,7 @@ export default function App() {
                     </div>
                     <div>
                       <p className="text-base text-zinc-500 dark:text-zinc-400 font-medium mb-1">Email</p>
-                      <a href="mailto:fulcrummoto@gmail.com" className="text-lg font-medium text-zinc-900 dark:text-white hover:text-brand-500 transition-colors">fulcrummoto@gmail.com</a>
+                      <a href="mailto:contact@fulcrummobility.co.uk" className="text-lg font-medium text-zinc-900 dark:text-white hover:text-brand-500 transition-colors">contact@fulcrummobility.co.uk</a>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -699,7 +723,7 @@ export default function App() {
                     </div>
                     <div>
                       <p className="text-base text-zinc-500 dark:text-zinc-400 font-medium mb-1">Website</p>
-                      <a href="https://www.fulcrummoto.com" className="text-lg font-medium text-zinc-900 dark:text-white hover:text-brand-500 transition-colors">www.fulcrummoto.com</a>
+                      <a href="https://www.fulcrummobility.co.uk" className="text-lg font-medium text-zinc-900 dark:text-white hover:text-brand-500 transition-colors">www.fulcrummobility.co.uk</a>
                     </div>
                   </div>
                 </div>
@@ -766,6 +790,21 @@ export default function App() {
                     <textarea rows={4} className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none" required></textarea>
                   </div>
 
+                  <div className="space-y-4 mb-6">
+                    <label className="flex items-start gap-3 cursor-pointer">
+                      <input type="checkbox" required className="mt-1 w-4 h-4 text-brand-500 bg-zinc-50 border-zinc-300 rounded focus:ring-brand-500 dark:bg-zinc-900 dark:border-zinc-700" />
+                      <span className="text-sm text-zinc-600 dark:text-zinc-400">
+                        I accept the <a href="#privacy" onClick={(e) => { e.preventDefault(); setActivePolicy('privacy'); }} className="text-brand-500 hover:underline">Privacy Policy</a> & <a href="#terms" onClick={(e) => { e.preventDefault(); setActivePolicy('terms'); }} className="text-brand-500 hover:underline">Terms & Conditions</a>. *
+                      </span>
+                    </label>
+                    <label className="flex items-start gap-3 cursor-pointer">
+                      <input type="checkbox" className="mt-1 w-4 h-4 text-brand-500 bg-zinc-50 border-zinc-300 rounded focus:ring-brand-500 dark:bg-zinc-900 dark:border-zinc-700" />
+                      <span className="text-sm text-zinc-600 dark:text-zinc-400">
+                        I consent to Fulcrum Mobility contacting me regarding my enquiry using the information provided.
+                      </span>
+                    </label>
+                  </div>
+
                   <button type="submit" className="w-full py-4 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-medium rounded-xl hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-colors">
                     Submit Enquiry
                   </button>
@@ -794,7 +833,6 @@ export default function App() {
               <div className="text-sm space-y-2">
                 <p><strong className="text-zinc-300">Company Information:</strong></p>
                 <p>Registered in England & Wales | Company No. 16379710</p>
-                <p>SIC Code: 29100 - Manufacture of Motor Vehicles</p>
               </div>
             </div>
             

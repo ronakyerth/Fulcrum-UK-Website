@@ -320,7 +320,6 @@ function TermsOfServiceContent() {
           <li><strong>Company Number:</strong> 16379710</li>
           <li><strong>Registered:</strong> England &amp; Wales</li>
           <li><strong>Email:</strong> contact@fulcrummobility.co.uk</li>
-          <li><strong>SIC Code:</strong> 29100 - Manufacture of Motor Vehicles</li>
         </ul>
       </section>
 
