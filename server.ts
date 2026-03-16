@@ -1,5 +1,5 @@
 import express from 'express';
-import Database from 'better-sqlite3';
+import pg from 'pg';
 import { fileURLToPath } from 'url';
 import path from 'path';
 import dotenv from 'dotenv';
@@ -17,24 +17,29 @@ const HOST = IS_PROD ? '0.0.0.0' : 'localhost';
 const ADMIN_EMAIL = 'ronak.desai@yerthmotors.com';
 const ADMIN_PASSWORD = 'Yerth123#';
 
-const DB_PATH = path.join(__dirname, 'submissions.db');
+if (!process.env.DATABASE_URL) {
+  throw new Error('DATABASE_URL environment variable is not set.');
+}
 
-const db = new Database(DB_PATH);
+const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
 
-db.exec(`
-  CREATE TABLE IF NOT EXISTS submissions (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    full_name TEXT NOT NULL,
-    organisation TEXT,
-    email TEXT NOT NULL,
-    contact_number TEXT,
-    interests TEXT,
-    message TEXT NOT NULL,
-    privacy_accepted INTEGER NOT NULL DEFAULT 0,
-    contact_consent INTEGER NOT NULL DEFAULT 0,
-    submitted_at TEXT NOT NULL DEFAULT (datetime('now'))
-  )
-`);
+async function initDb() {
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS submissions (
+      id SERIAL PRIMARY KEY,
+      full_name TEXT NOT NULL,
+      organisation TEXT,
+      email TEXT NOT NULL,
+      contact_number TEXT,
+      interests TEXT,
+      message TEXT NOT NULL,
+      privacy_accepted BOOLEAN NOT NULL DEFAULT FALSE,
+      contact_consent BOOLEAN NOT NULL DEFAULT FALSE,
+      submitted_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `);
+  console.log('Database ready.');
+}
 
 const sessions = new Set<string>();
 
@@ -62,27 +67,25 @@ app.use((req, res, next) => {
   next();
 });
 
-app.post('/api/contact', (req, res) => {
+app.post('/api/contact', async (req, res) => {
   const { full_name, organisation, email, contact_number, interests, message, privacy_accepted, contact_consent } = req.body;
   if (!full_name || !email || !message) {
     res.status(400).json({ error: 'Missing required fields' });
     return;
   }
-  const stmt = db.prepare(`
-    INSERT INTO submissions (full_name, organisation, email, contact_number, interests, message, privacy_accepted, contact_consent)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-  `);
-  const result = stmt.run(
-    full_name,
-    organisation || '',
-    email,
-    contact_number || '',
-    Array.isArray(interests) ? interests.join('; ') : (interests || ''),
-    message,
-    privacy_accepted ? 1 : 0,
-    contact_consent ? 1 : 0
-  );
-  res.json({ success: true, id: result.lastInsertRowid });
+  try {
+    const interestsStr = Array.isArray(interests) ? interests.join('; ') : (interests || '');
+    const result = await pool.query(
+      `INSERT INTO submissions (full_name, organisation, email, contact_number, interests, message, privacy_accepted, contact_consent)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
+      [full_name, organisation || '', email, contact_number || '', interestsStr, message,
+       !!privacy_accepted, !!contact_consent]
+    );
+    res.json({ success: true, id: result.rows[0].id });
+  } catch (err) {
+    console.error('Error saving submission:', err);
+    res.status(500).json({ error: 'Database error' });
+  }
 });
 
 app.post('/api/admin/login', (req, res) => {
@@ -102,31 +105,42 @@ app.post('/api/admin/logout', requireAuth, (req, res) => {
   res.json({ success: true });
 });
 
-app.get('/api/admin/submissions', requireAuth, (req, res) => {
-  const rows = db.prepare('SELECT * FROM submissions ORDER BY submitted_at DESC').all();
-  res.json(rows);
+app.get('/api/admin/submissions', requireAuth, async (req, res) => {
+  try {
+    const result = await pool.query('SELECT * FROM submissions ORDER BY submitted_at DESC');
+    res.json(result.rows);
+  } catch (err) {
+    console.error('Error fetching submissions:', err);
+    res.status(500).json({ error: 'Database error' });
+  }
 });
 
-app.get('/api/admin/submissions/csv', requireAuth, (req, res) => {
-  const rows = db.prepare('SELECT * FROM submissions ORDER BY submitted_at DESC').all() as Record<string, unknown>[];
-  const headers = ['ID', 'Full Name', 'Organisation', 'Email', 'Contact Number', 'Interests', 'Message', 'Privacy Accepted', 'Contact Consent', 'Submitted At'];
-  const escape = (v: unknown) => {
-    const s = String(v ?? '');
-    return `"${s.replace(/"/g, '""')}"`;
-  };
-  const lines = [
-    headers.join(','),
-    ...rows.map(r => [
-      r.id, r.full_name, r.organisation, r.email, r.contact_number,
-      r.interests, r.message,
-      r.privacy_accepted ? 'Yes' : 'No',
-      r.contact_consent ? 'Yes' : 'No',
-      r.submitted_at
-    ].map(escape).join(','))
-  ];
-  res.setHeader('Content-Type', 'text/csv');
-  res.setHeader('Content-Disposition', `attachment; filename="fulcrum-submissions-${new Date().toISOString().slice(0,10)}.csv"`);
-  res.send(lines.join('\n'));
+app.get('/api/admin/submissions/csv', requireAuth, async (req, res) => {
+  try {
+    const result = await pool.query('SELECT * FROM submissions ORDER BY submitted_at DESC');
+    const rows = result.rows;
+    const headers = ['ID', 'Full Name', 'Organisation', 'Email', 'Contact Number', 'Interests', 'Message', 'Privacy Accepted', 'Contact Consent', 'Submitted At'];
+    const escape = (v: unknown) => {
+      const s = String(v ?? '');
+      return `"${s.replace(/"/g, '""')}"`;
+    };
+    const lines = [
+      headers.join(','),
+      ...rows.map((r: Record<string, unknown>) => [
+        r.id, r.full_name, r.organisation, r.email, r.contact_number,
+        r.interests, r.message,
+        r.privacy_accepted ? 'Yes' : 'No',
+        r.contact_consent ? 'Yes' : 'No',
+        r.submitted_at
+      ].map(escape).join(','))
+    ];
+    res.setHeader('Content-Type', 'text/csv');
+    res.setHeader('Content-Disposition', `attachment; filename="fulcrum-submissions-${new Date().toISOString().slice(0,10)}.csv"`);
+    res.send(lines.join('\n'));
+  } catch (err) {
+    console.error('Error generating CSV:', err);
+    res.status(500).json({ error: 'Database error' });
+  }
 });
 
 if (IS_PROD) {
@@ -139,6 +153,11 @@ if (IS_PROD) {
   }
 }
 
-app.listen(PORT, HOST, () => {
-  console.log(`Server running on http://${HOST}:${PORT} [${IS_PROD ? 'production' : 'development'}]`);
+initDb().then(() => {
+  app.listen(PORT, HOST, () => {
+    console.log(`Server running on http://${HOST}:${PORT} [${IS_PROD ? 'production' : 'development'}]`);
+  });
+}).catch(err => {
+  console.error('Failed to initialise database:', err);
+  process.exit(1);
 });

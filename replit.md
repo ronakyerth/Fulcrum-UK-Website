@@ -37,8 +37,8 @@ A React + Vite single-page application with Tailwind CSS styling. Uses the Gemin
 
 ## Backend
 
-- **Server**: Express + better-sqlite3 running on port 3001 (`npx tsx server.ts`)
-- **Database**: `submissions.db` (SQLite) — stores contact form submissions
+- **Server**: Express + PostgreSQL (pg) running on port 3001 in dev, port 5000 in production (`npx tsx server.ts`)
+- **Database**: Neon PostgreSQL via `DATABASE_URL` — shared between dev and production
 - **API routes**:
   - `POST /api/contact` — submit contact form
   - `POST /api/admin/login` — admin authentication
