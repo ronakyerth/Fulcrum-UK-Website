@@ -57,7 +57,7 @@ localPort = 5050
 externalPort = 3000
 
 [deployment]
-deploymentTarget = "vm"
+deploymentTarget = "static"
 build = ["npm", "run", "build"]
 publicDir = "dist"
 run = ["npm", "run", "start"]
