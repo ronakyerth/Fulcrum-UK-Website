@@ -35,9 +35,29 @@ A React + Vite single-page application with Tailwind CSS styling. Uses the Gemin
 - `GEMINI_API_KEY` — Required for Gemini AI API calls. Set in Secrets panel.
 - `APP_URL` — The URL where this app is hosted (optional).
 
+## Backend
+
+- **Server**: Express + better-sqlite3 running on port 3001 (`npx tsx server.ts`)
+- **Database**: `submissions.db` (SQLite) — stores contact form submissions
+- **API routes**:
+  - `POST /api/contact` — submit contact form
+  - `POST /api/admin/login` — admin authentication
+  - `POST /api/admin/logout` — invalidate session
+  - `GET /api/admin/submissions` — list all submissions (requires token)
+  - `GET /api/admin/submissions/csv` — download CSV (requires token)
+
+## Admin Access
+
+- **Login**: Available at the bottom of the page footer (subtle "Admin" link)
+- **Email**: `ronak.desai@yerthmotors.com`
+- **Password**: `Yerth123#`
+- **Features**: View all form submissions, download as CSV
+
 ## Development
 
-- **Dev server**: `npm run dev` — runs on port 5000, host 0.0.0.0
+- **Frontend dev server**: `npm run dev` — runs on port 5000, host 0.0.0.0
+- **Backend API server**: `npx tsx server.ts` — runs on port 3001, localhost
+- **Vite proxy**: `/api/*` requests are proxied to `http://localhost:3001`
 - **Build**: `npm run build`
 - **Lint**: `npm run lint`
 

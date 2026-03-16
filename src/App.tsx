@@ -2,6 +2,9 @@ import { useState, useEffect, useRef } from 'react';
 import { Menu, X, ChevronRight, Zap, Shield, Globe, Cpu, ArrowRight, Mail, MapPin, Phone, Linkedin, Award, Factory, GraduationCap, TrendingUp, CheckCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { PolicyModal } from './components/PolicyModal';
+import { AdminLogin } from './components/AdminLogin';
+import { AdminDashboard } from './components/AdminDashboard';
+import { ContactForm } from './components/ContactForm';
 
 const navLinks = [
   { name: 'HOME', href: '#home' },
@@ -17,7 +20,29 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [activePolicy, setActivePolicy] = useState<'privacy' | 'terms' | null>(null);
+  const [adminLoginOpen, setAdminLoginOpen] = useState(false);
+  const [adminDashboardOpen, setAdminDashboardOpen] = useState(false);
+  const [adminToken, setAdminToken] = useState<string>(() => localStorage.getItem('admin_token') || '');
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  const handleAdminLogin = (token: string) => {
+    setAdminToken(token);
+    setAdminLoginOpen(false);
+    setAdminDashboardOpen(true);
+  };
+
+  const handleAdminLogout = () => {
+    setAdminToken('');
+    setAdminDashboardOpen(false);
+  };
+
+  const openAdmin = () => {
+    if (adminToken) {
+      setAdminDashboardOpen(true);
+    } else {
+      setAdminLoginOpen(true);
+    }
+  };
 
   useEffect(() => {
     const video = videoRef.current;
@@ -747,77 +772,10 @@ export default function App() {
                     <p className="text-zinc-600 dark:text-zinc-400">Your message has been received. We will be in touch shortly.</p>
                   </div>
                 ) : (
-                  <form className="space-y-6" onSubmit={(e) => { e.preventDefault(); setIsSubmitted(true); }}>
-                    <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">Full Name *</label>
-                      <input type="text" className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500" required />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">Organisation</label>
-                      <input type="text" className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500" />
-                    </div>
-                  </div>
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">Email Address *</label>
-                      <input type="email" className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500" required />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">Contact Number</label>
-                      <input type="tel" className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500" />
-                    </div>
-                  </div>
-                  
-                  <div>
-                    <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-3">I'm interested in:</label>
-                    <div className="grid sm:grid-cols-2 gap-3">
-                      {[
-                        'Electric two-wheeler launch updates',
-                        'Fleet & B2B partnership opportunities',
-                        'Multi-brand dealership collaboration',
-                        'Strategic consulting services',
-                        'Technology partnership possibilities',
-                        'Investment opportunities',
-                        'Media & press enquiries',
-                        'General enquiry'
-                      ].map((option, i) => (
-                        <label key={i} className="flex items-center gap-3 cursor-pointer group">
-                          <div className="relative flex items-center justify-center w-5 h-5 border border-zinc-300 dark:border-zinc-700 rounded bg-zinc-50 dark:bg-zinc-900 group-hover:border-brand-500 transition-colors">
-                            <input type="checkbox" className="peer sr-only" />
-                            <div className="hidden peer-checked:block w-3 h-3 bg-brand-500 rounded-sm"></div>
-                          </div>
-                          <span className="text-sm text-zinc-600 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors">{option}</span>
-                        </label>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">Tell us more about your interest *</label>
-                    <textarea rows={4} className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl px-4 py-3 text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none" required></textarea>
-                  </div>
-
-                  <div className="space-y-4 mb-6">
-                    <label className="flex items-start gap-3 cursor-pointer">
-                      <input type="checkbox" required className="mt-1 w-4 h-4 text-brand-500 bg-zinc-50 border-zinc-300 rounded focus:ring-brand-500 dark:bg-zinc-900 dark:border-zinc-700" />
-                      <span className="text-sm text-zinc-600 dark:text-zinc-400">
-                        I accept the <a href="#privacy" onClick={(e) => { e.preventDefault(); setActivePolicy('privacy'); }} className="text-brand-500 hover:underline">Privacy Policy</a> & <a href="#terms" onClick={(e) => { e.preventDefault(); setActivePolicy('terms'); }} className="text-brand-500 hover:underline">Terms & Conditions</a>. *
-                      </span>
-                    </label>
-                    <label className="flex items-start gap-3 cursor-pointer">
-                      <input type="checkbox" className="mt-1 w-4 h-4 text-brand-500 bg-zinc-50 border-zinc-300 rounded focus:ring-brand-500 dark:bg-zinc-900 dark:border-zinc-700" />
-                      <span className="text-sm text-zinc-600 dark:text-zinc-400">
-                        I consent to Fulcrum Mobility contacting me regarding my enquiry using the information provided.
-                      </span>
-                    </label>
-                  </div>
-
-                  <button type="submit" className="w-full py-4 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-medium rounded-xl hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-colors">
-                    Submit Enquiry
-                  </button>
-                  <p className="text-xs text-zinc-500 text-center mt-4">We respond to all enquiries within 24 hours during business days.</p>
-                </form>
+                  <ContactForm
+                    setIsSubmitted={setIsSubmitted}
+                    setActivePolicy={setActivePolicy}
+                  />
                 )}
               </div>
             </div>
@@ -866,9 +824,16 @@ export default function App() {
           
           <div className="pt-8 border-t border-zinc-900 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-zinc-600">
             <p>© 2026 Fulcrum Mobility Limited. All rights reserved.</p>
-            <div className="flex gap-6">
+            <div className="flex gap-6 items-center">
               <a href="#privacy" onClick={(e) => { e.preventDefault(); setActivePolicy('privacy'); }} className="hover:text-zinc-300 transition-colors">Privacy Policy</a>
               <a href="#terms" onClick={(e) => { e.preventDefault(); setActivePolicy('terms'); }} className="hover:text-zinc-300 transition-colors">Terms of Service</a>
+              <button
+                onClick={openAdmin}
+                className="text-zinc-800 hover:text-zinc-500 transition-colors text-xs"
+                aria-label="Admin"
+              >
+                Admin
+              </button>
             </div>
           </div>
         </div>
@@ -878,6 +843,19 @@ export default function App() {
         isOpen={!!activePolicy} 
         type={activePolicy} 
         onClose={() => setActivePolicy(null)} 
+      />
+
+      <AdminLogin
+        isOpen={adminLoginOpen}
+        onClose={() => setAdminLoginOpen(false)}
+        onLogin={handleAdminLogin}
+      />
+
+      <AdminDashboard
+        isOpen={adminDashboardOpen}
+        token={adminToken}
+        onClose={() => setAdminDashboardOpen(false)}
+        onLogout={handleAdminLogout}
       />
     </div>
   );
