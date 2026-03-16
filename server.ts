@@ -3,17 +3,25 @@ import Database from 'better-sqlite3';
 import { fileURLToPath } from 'url';
 import path from 'path';
 import dotenv from 'dotenv';
+import fs from 'fs';
 
 dotenv.config({ path: '.env.local' });
 dotenv.config();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PORT = 3001;
+
+const IS_PROD = process.env.NODE_ENV === 'production';
+const PORT = IS_PROD ? (parseInt(process.env.PORT || '5000')) : 3001;
+const HOST = IS_PROD ? '0.0.0.0' : 'localhost';
 
 const ADMIN_EMAIL = 'ronak.desai@yerthmotors.com';
 const ADMIN_PASSWORD = 'Yerth123#';
 
-const db = new Database(path.join(__dirname, 'submissions.db'));
+const DB_PATH = IS_PROD
+  ? path.join('/tmp', 'submissions.db')
+  : path.join(__dirname, 'submissions.db');
+
+const db = new Database(DB_PATH);
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS submissions (
@@ -123,6 +131,16 @@ app.get('/api/admin/submissions/csv', requireAuth, (req, res) => {
   res.send(lines.join('\n'));
 });
 
-app.listen(PORT, 'localhost', () => {
-  console.log(`Backend API running on http://localhost:${PORT}`);
+if (IS_PROD) {
+  const distPath = path.join(__dirname, 'dist');
+  if (fs.existsSync(distPath)) {
+    app.use(express.static(distPath));
+    app.get('*', (req, res) => {
+      res.sendFile(path.join(distPath, 'index.html'));
+    });
+  }
+}
+
+app.listen(PORT, HOST, () => {
+  console.log(`Server running on http://${HOST}:${PORT} [${IS_PROD ? 'production' : 'development'}]`);
 });
