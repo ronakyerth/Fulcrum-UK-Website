@@ -64,6 +64,10 @@ externalPort = 3002
 localPort = 5053
 externalPort = 3003
 
+[[ports]]
+localPort = 5054
+externalPort = 4200
+
 [deployment]
 deploymentTarget = "static"
 build = ["npm", "run", "build"]
