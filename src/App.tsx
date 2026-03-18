@@ -346,14 +346,11 @@ export default function App() {
                     <span className="px-3 py-1.5 bg-zinc-900/50 border border-zinc-800 rounded-full text-xs text-zinc-400 font-medium">MBA, London Business School</span>
                     <span className="px-3 py-1.5 bg-zinc-900/50 border border-zinc-800 rounded-full text-xs text-zinc-400 font-medium">B.E. Electrical Engineering</span>
                   </div>
-                  <div className="border-l-2 border-brand-500 pl-4 mb-5">
+                  <div className="border-l-2 border-brand-500 pl-4">
                     <p className="text-zinc-200 font-medium leading-snug">
                       30+ years building brands that riders love. Former CEO at Jawa, Yezdi, BSA Motorcycles. MD at Triumph India.
                     </p>
                   </div>
-                  <p className="text-zinc-400 text-base leading-relaxed">
-                    Ashish leads product vision and strategic partnerships, combining decades of mobility innovation experience with expertise in AI-integrated vehicle systems and computer-aided engineering. Expert in reviving Heritage brands. His specialisation in artificial intelligence applications, coupled with rigorous Customer Acquisition Cost (CAC) optimisation and deep UK/EU market understanding, drives Fulcrum's development of scalable, commercially viable electric two-wheeler platforms that balance advanced technology with accessible pricing.
-                  </p>
                 </div>
               </div>
 
@@ -380,15 +377,21 @@ export default function App() {
                       4 International Patents
                     </span>
                   </div>
-                  <div className="border-l-2 border-brand-500 pl-4 mb-5">
+                  <div className="border-l-2 border-brand-500 pl-4">
                     <p className="text-zinc-200 font-medium leading-snug">
                       30+ years engineering machines. Former R&D Head at Jawa, Yezdi, BSA Motorcycles. Holder of 4 Patents.
                     </p>
                   </div>
-                  <p className="text-zinc-400 text-base leading-relaxed">
-                    Imran leads engineering and operations at Fulcrum Mobility, bringing 30+ years of global experience developing 50+ products across 25+ vehicle platforms spanning two, three, and four-wheelers. At Fulcrum, he oversees end-to-end programme delivery—from R&D and manufacturing strategy to supply chain optimisation—ensuring our electric two-wheeler concepts become scalable, commercially successful solutions for UK and EU markets.
-                  </p>
                 </div>
+              </div>
+            </div>
+
+            {/* Common Vision Text */}
+            <div className="mt-20 max-w-4xl mx-auto">
+              <div className="bg-zinc-900/60 border border-zinc-800/80 rounded-3xl p-8 md:p-12 backdrop-blur-sm">
+                <p className="text-zinc-300 text-lg leading-relaxed">
+                  Together, Ashish and Imran bring unparalleled expertise spanning product vision, engineering excellence, manufacturing strategy, and global market penetration. Their combined 60+ years of experience across heritage brands, emerging markets, and breakthrough technology platforms—coupled with deep R&D capabilities and supply chain mastery—positions Fulcrum Mobility to deliver transformative electric two-wheeler solutions that balance cutting-edge innovation with commercial viability. Their shared vision is to engineer accessible, premium mobility for the next generation of riders while establishing Fulcrum as a trusted leader in sustainable transport.
+                </p>
               </div>
             </div>
 
@@ -408,49 +411,39 @@ export default function App() {
                   </h3>
                 </div>
 
+                <div className="mb-12 pb-12 border-b border-zinc-800/50">
+                  <div className="flex flex-wrap justify-center items-center gap-4 text-sm md:text-base font-medium text-zinc-400">
+                    <span>PLANNING</span>
+                    <span className="text-brand-500/40">|</span>
+                    <span>DESIGN DEVELOPMENT</span>
+                    <span className="text-brand-500/40">|</span>
+                    <span>ENGINEERING</span>
+                    <span className="text-brand-500/40">|</span>
+                    <span>INDUSTRIALIZATION</span>
+                    <span className="text-brand-500/40">|</span>
+                    <span>LAUNCH</span>
+                    <span className="text-brand-500/40">|</span>
+                    <span>DISTRIBUTION</span>
+                  </div>
+                </div>
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {[
-                    { 
-                      isMulti: true,
-                      items: [
-                        { name: 'APC16-eBSA', tags: ['Planning', 'Design'] },
-                        { name: 'eBSA', tags: ['Development', 'Industrialization'] }
-                      ]
-                    },
-                    { name: 'BSA Goldstar', tags: ['Development', 'Engineering', 'Industrialization', 'Launch', 'Distribution'] },
-                    { name: 'BSA Bantam 350', tags: ['Development', 'Engineering', 'Industrialization', 'Launch', 'Distribution'] },
-                    { name: 'BSA Scrambler 650', tags: ['Development', 'Engineering', 'Industrialization', 'Launch', 'Distribution'] },
+                    { name: 'APC16 - High Voltage, High Performance Heritage EV Motorcycle', tags: ['Planning', 'Design', 'Engineering', 'Industrialization', 'Launch', 'Distribution'] },
+                    { name: 'ICE 650CC Single Cylinder Heritage Motorcycle', tags: ['Planning', 'Design', 'Engineering', 'Industrialization', 'Launch', 'Distribution'] },
+                    { name: 'ICE 334CC Single Cylinder Motorcycle', tags: ['Planning', 'Design', 'Engineering', 'Industrialization', 'Launch', 'Distribution'] },
+                    { name: 'ICE 650 CC Single Cylinder Scrambler Motorcycle', tags: ['Planning', 'Design', 'Engineering', 'Industrialization', 'Launch', 'Distribution'] },
                   ].map((project, i) => (
                     <div key={i} className="bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-6 hover:border-brand-500/50 transition-colors flex flex-col justify-center">
-                      {project.isMulti ? (
-                        <div className="space-y-6">
-                          {project.items?.map((sub, k) => (
-                            <div key={k}>
-                              <h4 className="text-xl font-display font-medium text-white mb-2">{sub.name}</h4>
-                              <div className="flex flex-wrap items-center gap-2 text-sm">
-                                {sub.tags.map((tag, j) => (
-                                  <div key={j} className="flex items-center gap-2">
-                                    <span className="text-zinc-300">{tag}</span>
-                                    {j < sub.tags.length - 1 && <span className="text-brand-500/60 font-bold">|</span>}
-                                  </div>
-                                ))}
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      ) : (
-                        <>
-                          <h4 className="text-xl font-display font-medium text-white mb-4">{project.name}</h4>
-                          <div className="flex flex-wrap items-center gap-2 text-sm">
-                            {project.tags?.map((tag, j) => (
-                              <div key={j} className="flex items-center gap-2">
-                                <span className="text-zinc-300">{tag}</span>
-                                {j < project.tags.length - 1 && <span className="text-brand-500/60 font-bold">|</span>}
-                              </div>
-                            ))}
-                          </div>
-                        </>
-                      )}
+                      <div className="flex items-center gap-3 mb-3">
+                        <CheckCircle size={20} className="text-brand-500 flex-shrink-0" />
+                        <h4 className="text-lg font-display font-medium text-white">{project.name}</h4>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 text-xs md:text-sm text-zinc-300">
+                        {project.tags?.map((tag, j) => (
+                          <span key={j}>{tag}{j < project.tags.length - 1 && ' |'}</span>
+                        ))}
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -633,10 +626,16 @@ export default function App() {
                 We're not another electric vehicle manufacturer chasing headlines. We're engineers, strategists, and mobility specialists who understand that lasting change requires more than good intentions.
               </p>
             </div>
+          </div>
+        </section>
 
-            <div className="grid md:grid-cols-2 gap-16 items-center mb-24">
+        {/* Next Horizon Section */}
+        <section id="horizon" className="py-24 bg-zinc-100 dark:bg-zinc-900">
+          <div className="w-full max-w-[100rem] mx-auto px-6 md:px-12 lg:px-20">
+            <div className="grid md:grid-cols-2 gap-16 items-center">
               <div className="order-2 md:order-1">
-                <h4 className="text-2xl font-display font-medium text-zinc-900 dark:text-white mb-4">The Next Horizon: Coming Soon</h4>
+                <h2 className="text-brand-500 font-medium tracking-widest uppercase text-sm mb-3">Future Vision</h2>
+                <h3 className="text-4xl md:text-5xl font-display font-semibold text-zinc-900 dark:text-white mb-6">The Next Horizon: Coming Soon</h3>
                 <p className="text-zinc-600 dark:text-zinc-400 text-lg mb-8 leading-relaxed">
                   We are currently engineering a ground-breaking electric motorcycle platform designed to shatter the barriers to EV adoption. Born from the conviction that safety and sustainability should not be luxury assets.
                 </p>
@@ -648,19 +647,19 @@ export default function App() {
                     { icon: <Globe size={24} />, title: 'Accessible Premium', desc: 'Premium experience at an accessible price' },
                     { icon: <Cpu size={24} />, title: 'Sustainable Power', desc: 'Thermally stable battery systems' },
                   ].map((feature, i) => (
-                    <div key={i} className="bg-zinc-50 dark:bg-zinc-900 p-6 rounded-2xl border border-zinc-100 dark:border-zinc-800">
+                    <div key={i} className="bg-white dark:bg-zinc-800 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-700">
                       <div className="text-brand-500 mb-4">{feature.icon}</div>
                       <h5 className="font-medium text-zinc-900 dark:text-white mb-2">{feature.title}</h5>
-                      <p className="text-base text-zinc-500 dark:text-zinc-400 leading-relaxed">{feature.desc}</p>
+                      <p className="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">{feature.desc}</p>
                     </div>
                   ))}
                 </div>
               </div>
               <div className="order-1 md:order-2 relative">
-                <div className="aspect-[4/5] rounded-3xl overflow-hidden">
+                <div className="aspect-square rounded-3xl overflow-hidden">
                   <img 
                     src="https://storage.googleapis.com/fulcrum_mobility_website/Homepage%20Vision.png" 
-                    alt="Engineering Promise" 
+                    alt="Next Horizon" 
                     className="w-full h-full object-cover"
                     referrerPolicy="no-referrer"
                     loading="lazy"
