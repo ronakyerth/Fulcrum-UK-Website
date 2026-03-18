@@ -80,13 +80,6 @@ export default function App() {
         <div className="w-full max-w-[100rem] mx-auto px-6 md:px-12 lg:px-20 flex items-center justify-between">
           <a href="#home" className="flex items-center gap-4 group justify-start">
             <img 
-              src="https://storage.googleapis.com/fulcrum_mobility_website/Transparent%20Fulcrum%20Logo.png" 
-              alt="Fulcrum Mobility Logo" 
-              className="h-16 sm:h-20 md:h-24 w-auto object-contain object-left"
-              loading="eager"
-              fetchPriority="high"
-            />
-            <img 
               src="/fulcrum-logo.png" 
               alt="Fulcrum Mobility Logo" 
               className="h-12 sm:h-14 md:h-16 w-auto object-contain"
