@@ -342,7 +342,7 @@ export default function App() {
                   </div>
                 </div>
                 <div className="px-2 flex flex-col flex-grow">
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2 md:max-w-xs">
                     <span className="px-3 py-1.5 bg-zinc-900/50 border border-zinc-800 rounded-full text-xs text-zinc-400 font-medium">MBA, London Business School</span>
                     <span className="px-3 py-1.5 bg-zinc-900/50 border border-zinc-800 rounded-full text-xs text-zinc-400 font-medium">B.E. Electrical Engineering</span>
                     <span className="px-3 py-1.5 bg-brand-500/10 border border-brand-500/20 rounded-full text-xs text-brand-400 font-medium flex items-center gap-1.5">
