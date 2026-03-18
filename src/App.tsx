@@ -342,18 +342,13 @@ export default function App() {
                   </div>
                 </div>
                 <div className="px-2 flex flex-col flex-grow">
-                  <div className="flex flex-wrap gap-2 mb-6">
+                  <div className="flex flex-wrap gap-2">
                     <span className="px-3 py-1.5 bg-zinc-900/50 border border-zinc-800 rounded-full text-xs text-zinc-400 font-medium">MBA, London Business School</span>
                     <span className="px-3 py-1.5 bg-zinc-900/50 border border-zinc-800 rounded-full text-xs text-zinc-400 font-medium">B.E. Electrical Engineering</span>
-                    <span className="hidden md:inline-flex px-3 py-1.5 bg-brand-500/10 border border-brand-500/20 rounded-full text-xs text-brand-400 font-medium items-center gap-1.5">
+                    <span className="px-3 py-1.5 bg-brand-500/10 border border-brand-500/20 rounded-full text-xs text-brand-400 font-medium flex items-center gap-1.5">
                       <Award size={12} />
                       Strategic Leadership
                     </span>
-                  </div>
-                  <div className="border-l-2 border-brand-500 pl-4">
-                    <p className="text-zinc-200 font-medium leading-snug">
-                      Former CEO at Jawa, Yezdi, BSA Motorcycles. MD at Triumph India.
-                    </p>
                   </div>
                 </div>
               </div>
@@ -373,18 +368,13 @@ export default function App() {
                   </div>
                 </div>
                 <div className="px-2 flex flex-col flex-grow">
-                  <div className="flex flex-wrap gap-2 mb-6">
+                  <div className="flex flex-wrap gap-2">
                     <span className="px-3 py-1.5 bg-zinc-900/50 border border-zinc-800 rounded-full text-xs text-zinc-400 font-medium">MS Automotive Engineering, University of Leeds</span>
                     <span className="px-3 py-1.5 bg-zinc-900/50 border border-zinc-800 rounded-full text-xs text-zinc-400 font-medium">B.E. Mechanical Engineering</span>
                     <span className="px-3 py-1.5 bg-brand-500/10 border border-brand-500/20 rounded-full text-xs text-brand-400 font-medium flex items-center gap-1.5">
                       <Award size={12} />
                       4 International Patents
                     </span>
-                  </div>
-                  <div className="border-l-2 border-brand-500 pl-4">
-                    <p className="text-zinc-200 font-medium leading-snug">
-                      Former R&D Head at Jawa, Yezdi, BSA Motorcycles. Holder of 4 Patents.
-                    </p>
                   </div>
                 </div>
               </div>
