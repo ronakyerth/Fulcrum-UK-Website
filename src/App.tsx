@@ -82,7 +82,7 @@ export default function App() {
             <img 
               src="/fulcrum-logo-white.png" 
               alt="Fulcrum Mobility Logo" 
-              className="h-14 sm:h-16 md:h-20 w-auto object-contain"
+              className="h-16 sm:h-18 md:h-24 w-auto object-contain"
             />
           </a>
 
@@ -156,7 +156,7 @@ export default function App() {
             >
               <source src="https://storage.googleapis.com/fulcrum_mobility_website/V1%20Hero%20Video.mp4" type="video/mp4" />
             </video>
-            <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/34 via-zinc-950/59 to-zinc-950"></div>
+            <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/22 via-zinc-950/47 to-zinc-950"></div>
           </div>
 
           <div className="w-full max-w-[100rem] mx-auto px-6 md:px-12 lg:px-20 relative z-10 grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-center">
@@ -390,7 +390,7 @@ export default function App() {
             <div className="mt-24 mb-32 max-w-4xl mx-auto">
               <div className="bg-zinc-900/60 border border-zinc-800/80 rounded-3xl p-8 md:p-12 backdrop-blur-sm">
                 <p className="text-zinc-300 text-lg leading-relaxed">
-                  Together, Ashish and Imran bring unparalleled expertise spanning product vision, engineering excellence, manufacturing strategy, and global market penetration. Their combined 60+ years of experience across heritage brands, emerging markets, and breakthrough technology platforms—coupled with deep R&D capabilities and supply chain mastery—positions Fulcrum Mobility to deliver transformative electric two-wheeler solutions that balance cutting-edge innovation with commercial viability. Their shared vision is to engineer accessible, premium mobility for the next generation of riders while establishing Fulcrum as a trusted leader in sustainable transport.
+                  Together, Ashish and Imran bring 60+ years of combined expertise in product innovation, engineering excellence, and global market strategy. Their vision: deliver transformative electric two-wheeler solutions that balance cutting-edge technology with commercial viability and accessible pricing.
                 </p>
               </div>
             </div>
@@ -590,7 +590,7 @@ export default function App() {
                       <h4 className="text-xl font-display font-semibold text-white">Confidential</h4>
                     </div>
                   </div>
-                  <p className="text-zinc-400 text-base leading-relaxed">Partnered with 2 largest OEMs globally</p>
+                  <p className="text-zinc-400 text-base leading-relaxed">Partnered with 2 large OEMs globally</p>
                 </div>
                 {/* Item 6 */}
                 <div className="flex flex-col bg-zinc-900/40 p-6 rounded-2xl border border-zinc-800/50 hover:border-brand-500/30 transition-colors group relative overflow-hidden">
@@ -773,7 +773,7 @@ export default function App() {
                 <img 
                   src="/fulcrum-logo-white.png" 
                   alt="Fulcrum Mobility Logo" 
-                  className="h-14 sm:h-16 md:h-20 w-auto object-contain"
+                  className="h-16 sm:h-18 md:h-24 w-auto object-contain"
                 />
               </a>
               <p className="text-sm leading-relaxed max-w-sm mb-6">
