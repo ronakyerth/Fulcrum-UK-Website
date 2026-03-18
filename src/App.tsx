@@ -345,10 +345,14 @@ export default function App() {
                   <div className="flex flex-wrap gap-2 mb-6">
                     <span className="px-3 py-1.5 bg-zinc-900/50 border border-zinc-800 rounded-full text-xs text-zinc-400 font-medium">MBA, London Business School</span>
                     <span className="px-3 py-1.5 bg-zinc-900/50 border border-zinc-800 rounded-full text-xs text-zinc-400 font-medium">B.E. Electrical Engineering</span>
+                    <span className="hidden md:inline-flex px-3 py-1.5 bg-brand-500/10 border border-brand-500/20 rounded-full text-xs text-brand-400 font-medium items-center gap-1.5">
+                      <Award size={12} />
+                      Strategic Leadership
+                    </span>
                   </div>
                   <div className="border-l-2 border-brand-500 pl-4">
                     <p className="text-zinc-200 font-medium leading-snug">
-                      30+ years building brands that riders love. Former CEO at Jawa, Yezdi, BSA Motorcycles. MD at Triumph India.
+                      Former CEO at Jawa, Yezdi, BSA Motorcycles. MD at Triumph India.
                     </p>
                   </div>
                 </div>
@@ -379,7 +383,7 @@ export default function App() {
                   </div>
                   <div className="border-l-2 border-brand-500 pl-4">
                     <p className="text-zinc-200 font-medium leading-snug">
-                      30+ years engineering machines. Former R&D Head at Jawa, Yezdi, BSA Motorcycles. Holder of 4 Patents.
+                      Former R&D Head at Jawa, Yezdi, BSA Motorcycles. Holder of 4 Patents.
                     </p>
                   </div>
                 </div>
@@ -387,7 +391,7 @@ export default function App() {
             </div>
 
             {/* Common Vision Text */}
-            <div className="mt-24 mb-32 max-w-4xl mx-auto">
+            <div className="mt-24 mb-32 w-full">
               <div className="bg-zinc-900/60 border border-zinc-800/80 rounded-3xl p-8 md:p-12 backdrop-blur-sm">
                 <p className="text-zinc-300 leading-relaxed">
                   Ashish (former CEO, Jawa Yezdi BSA; MD, Triumph Motorcycles; Director, Royal Enfield Europe) and Imran (former Head of R&D, Jawa Yezdi BSA; Head of Engineering at Bajaj, KTM) bring 60+ years of combined leadership in reviving heritage brands and scaling global mobility businesses. Their shared technical expertise in AI-integrated vehicle systems fuels future-ready platform industrialisation. With combined strengths in product strategy, product engineering, strategic go-to-market execution, and rigorous Customer Acquisition Cost (CAC) optimisation tailored to the UK and EU markets, they empower Fulcrum Mobility to deliver scalable, commercially viable electric two-wheelers that balance advanced technology with accessible pricing.
