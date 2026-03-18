@@ -86,9 +86,11 @@ export default function App() {
               loading="eager"
               fetchPriority="high"
             />
-            <span className="font-display font-bold text-2xl tracking-wide text-white">
-              FULCRUM <span className="text-brand-500">MOBILITY</span>
-            </span>
+            <img 
+              src="/fulcrum-logo.png" 
+              alt="Fulcrum Mobility Logo" 
+              className="h-12 sm:h-14 md:h-16 w-auto object-contain"
+            />
           </a>
 
           {/* Desktop Nav */}
@@ -781,9 +783,11 @@ export default function App() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
             <div className="lg:col-span-2">
               <a href="#home" className="flex items-center gap-4 mb-6">
-                <span className="font-display font-bold text-2xl tracking-wide text-white">
-                  FULCRUM <span className="text-brand-500">MOBILITY</span>
-                </span>
+                <img 
+                  src="/fulcrum-logo.png" 
+                  alt="Fulcrum Mobility Logo" 
+                  className="h-12 sm:h-14 md:h-16 w-auto object-contain"
+                />
               </a>
               <p className="text-sm leading-relaxed max-w-sm mb-6">
                 Engineering the critical shift towards sustainable, intelligent, and accessible urban transport.
