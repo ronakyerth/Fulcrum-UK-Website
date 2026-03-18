@@ -78,9 +78,8 @@ function PrivacyPolicyContent() {
         <ul className="list-disc pl-5 space-y-1 mb-4">
           <li><strong>Legal Name:</strong> Fulcrum Mobility Limited</li>
           <li><strong>Company Number:</strong> 16379710</li>
-          <li><strong>Registered Office:</strong> [Insert registered address]</li>
           <li><strong>Email:</strong> contact@fulcrummobility.co.uk</li>
-          <li><strong>Website:</strong> www.fulcrummoto.com</li>
+          <li><strong>Website:</strong> www.fulcrummobility.co.uk</li>
           <li><strong>Data Controller:</strong> Fulcrum Mobility Limited</li>
         </ul>
         
@@ -174,7 +173,7 @@ function PrivacyPolicyContent() {
         <h3 className="text-lg font-semibold text-zinc-900 dark:text-white mt-6 mb-2">4.1 When We Share Information</h3>
         <p className="font-semibold mt-4 mb-2">Strategic Partners:</p>
         <ul className="list-disc pl-5 space-y-1 mb-4">
-          <li>Falkyn Global (Kingdom of Saudi Arabia) - our strategic investor for relevant business activities</li>
+          <li>Falkyn Global (Kingdom of Saudi Arabia)</li>
           <li>Operational partners in India for manufacturing and technical support</li>
           <li>Academic and technology partners (WMG, Denchi, iNetic, GL Tech, DES) for R&D projects</li>
         </ul>
@@ -312,7 +311,7 @@ function TermsOfServiceContent() {
 
       <section>
         <h2 className="text-xl font-bold text-zinc-900 dark:text-white mt-8 mb-4">1. About These Terms</h2>
-        <p className="mb-4">These Terms of Service govern your use of the Fulcrum Mobility Limited website (www.fulcrummoto.com) and our services. By using our website or services, you agree to these Terms.</p>
+        <p className="mb-4">These Terms of Service govern your use of the Fulcrum Mobility Limited website (www.fulcrummobility.co.uk) and our services. By using our website or services, you agree to these Terms.</p>
         
         <p className="font-semibold text-zinc-900 dark:text-white mb-2">Company Information:</p>
         <ul className="list-disc pl-5 space-y-1 mb-4">
@@ -422,8 +421,6 @@ function TermsOfServiceContent() {
         <h2 className="text-xl font-bold text-zinc-900 dark:text-white mt-8 mb-4">6. Third-Party Links</h2>
         <p className="mb-2">Our website contains links to third-party sites including:</p>
         <ul className="list-disc pl-5 space-y-1 mb-4">
-          <li>LinkedIn profiles of our leadership team</li>
-          <li>Partner organisations and strategic investors</li>
           <li>Industry resources and social media platforms</li>
         </ul>
         <p>We don't control or endorse third-party sites and aren't responsible for their content or privacy practices. Access them at your own risk.</p>
@@ -489,18 +486,7 @@ function TermsOfServiceContent() {
         <p className="mb-4">
           <strong>General Enquiries:</strong><br/>
           Email: contact@fulcrummobility.co.uk<br/>
-          Website: www.fulcrummoto.com
-        </p>
-        
-        <p className="font-semibold mb-2">Leadership Team:</p>
-        <ul className="list-disc pl-5 space-y-1 mb-4">
-          <li>Ashish Krishnamohan Joshi - Co-founder &amp; Director (linkedin.com/in/ashishkjoshi)</li>
-          <li>Imran Ismail Mulla - Co-founder &amp; Director (linkedin.com/in/mullaimran)</li>
-        </ul>
-        
-        <p className="mb-4">
-          <strong>Strategic Investor:</strong><br/>
-          Falkyn Global, Jeddah, Kingdom of Saudi Arabia (CR LIC NO: 7051102981)
+          Website: www.fulcrummobility.co.uk
         </p>
       </section>
 

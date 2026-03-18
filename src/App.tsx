@@ -389,8 +389,8 @@ export default function App() {
             {/* Common Vision Text */}
             <div className="mt-24 mb-32 max-w-4xl mx-auto">
               <div className="bg-zinc-900/60 border border-zinc-800/80 rounded-3xl p-8 md:p-12 backdrop-blur-sm">
-                <p className="text-zinc-300 text-lg leading-relaxed">
-                  Together, Ashish and Imran bring 60+ years of combined expertise in product innovation, engineering excellence, and global market strategy. Their vision: deliver transformative electric two-wheeler solutions that balance cutting-edge technology with commercial viability and accessible pricing.
+                <p className="text-zinc-300 leading-relaxed">
+                  Ashish (former CEO, Jawa Yezdi BSA; MD, Triumph Motorcycles; Director, Royal Enfield Europe) and Imran (former Head of R&D, Jawa Yezdi BSA; Head of Engineering at Bajaj, KTM) bring 60+ years of combined leadership in reviving heritage brands and scaling global mobility businesses. Their shared technical expertise in AI-integrated vehicle systems fuels future-ready platform industrialisation. With combined strengths in product strategy, product engineering, strategic go-to-market execution, and rigorous Customer Acquisition Cost (CAC) optimisation tailored to the UK and EU markets, they empower Fulcrum Mobility to deliver scalable, commercially viable electric two-wheelers that balance advanced technology with accessible pricing.
                 </p>
               </div>
             </div>
@@ -429,10 +429,10 @@ export default function App() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {[
-                    { name: 'APC16 - High Voltage, High Performance Heritage EV Motorcycle', tags: ['Planning', 'Design', 'Engineering', 'Industrialization', 'Launch', 'Distribution'] },
-                    { name: 'ICE 650CC Single Cylinder Heritage Motorcycle', tags: ['Planning', 'Design', 'Engineering', 'Industrialization', 'Launch', 'Distribution'] },
-                    { name: 'ICE 334CC Single Cylinder Motorcycle', tags: ['Planning', 'Design', 'Engineering', 'Industrialization', 'Launch', 'Distribution'] },
-                    { name: 'ICE 650 CC Single Cylinder Scrambler Motorcycle', tags: ['Planning', 'Design', 'Engineering', 'Industrialization', 'Launch', 'Distribution'] },
+                    { name: 'APC16 - HV, Performance Heritage EV Motorcycle', tags: ['Planning', 'Design', 'Engineering', 'Industrialization', 'Launch', 'Distribution'] },
+                    { name: '50CC Single Cylinder Heritage Motorcycle', tags: ['Planning', 'Design', 'Engineering', 'Industrialization', 'Launch', 'Distribution'] },
+                    { name: '334CC Single Cylinder Modern Classic Motorcycle', tags: ['Planning', 'Design', 'Engineering', 'Industrialization', 'Launch', 'Distribution'] },
+                    { name: '650 CC Single Cylinder Scrambler Motorcycle', tags: ['Planning', 'Design', 'Engineering', 'Industrialization', 'Launch', 'Distribution'] },
                   ].map((project, i) => (
                     <div key={i} className="bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-6 hover:border-brand-500/50 transition-colors flex flex-col justify-center">
                       <div className="flex items-center gap-3">
@@ -531,7 +531,7 @@ export default function App() {
                       <h4 className="text-xl font-display font-semibold text-white">iNetic, Denchi Group, GL Tech</h4>
                     </div>
                   </div>
-                  <p className="text-zinc-400 text-base leading-relaxed">iNetic for Motors & Controllers, Denchi Group for Battery & BMS, GL Tech for Power Electronics & control.</p>
+                  <p className="text-zinc-400 text-base leading-relaxed">iNetic for Motors & Controllers, Denchi Group for Battery & BMS, GL Tech for Power Electronics & Control Systems.</p>
                 </div>
               </div>
 
@@ -590,7 +590,7 @@ export default function App() {
                       <h4 className="text-xl font-display font-semibold text-white">Confidential</h4>
                     </div>
                   </div>
-                  <p className="text-zinc-400 text-base leading-relaxed">Partnered with 2 large OEMs globally</p>
+                  <p className="text-zinc-400 text-base leading-relaxed">Partnered with 2 large global OEMs</p>
                 </div>
                 {/* Item 6 */}
                 <div className="flex flex-col bg-zinc-900/40 p-6 rounded-2xl border border-zinc-800/50 hover:border-brand-500/30 transition-colors group relative overflow-hidden">
@@ -681,7 +681,7 @@ export default function App() {
                 <div className="space-y-8">
                   {[
                     { title: 'Next-Generation Powertrain Architecture', desc: 'High-efficiency motors paired with intelligent battery management systems deliver optimal performance whilst maximising range. Modular architecture enables swappable configurations.' },
-                    { title: 'Safety Without Compromise', desc: 'ABS anti-lock braking, traction control, V2X communication systems, thermal stability systems, and smart range management. Safety is fundamental architecture.' },
+                    { title: 'Safety Without Compromise', desc: 'V2X communication systems, ABS anti-lock braking, traction control, thermal stability systems, and smart range management. Safety is fundamental architecture.' },
                     { title: 'Connected Mobility Ecosystem', desc: 'GPS tracking, mobile app integration, real-time telemetry, over-the-air software updates, and remote diagnostics. Our vehicles improve throughout their lifecycle.' },
                     { title: 'Circular Economy Integration', desc: 'Battery recycling research, low-carbon material specifications, and modular design enabling component reuse and upgrade.' }
                   ].map((item, i) => (
