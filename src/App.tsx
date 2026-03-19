@@ -342,7 +342,7 @@ export default function App() {
                   </div>
                 </div>
                 <div className="px-2 flex flex-col flex-grow">
-                  <p className="text-brand-400 font-medium tracking-wide uppercase text-sm mb-3">Global Mobility & Enterprise Growth Leader</p>
+                  <p className="text-brand-400 font-medium tracking-wide uppercase text-sm mb-3">Global Mobility & Growth Leader</p>
                   <div className="flex flex-wrap gap-2 md:max-w-xs">
                     <span className="px-3 py-1.5 bg-zinc-900/50 border border-zinc-800 rounded-full text-xs text-zinc-400 font-medium">MBA, London Business School</span>
                     <span className="px-3 py-1.5 bg-zinc-900/50 border border-zinc-800 rounded-full text-xs text-zinc-400 font-medium">B.E. Electrical Engineering</span>
@@ -651,8 +651,8 @@ export default function App() {
           <div className="w-full max-w-[100rem] mx-auto px-6 md:px-12 lg:px-20">
             <div className="grid md:grid-cols-2 gap-16 items-center">
               <div className="order-2 md:order-1">
-                <h2 className="text-brand-500 font-medium tracking-widest uppercase text-sm mb-3">The Next Horizon:</h2>
-                <h3 className="text-4xl md:text-5xl font-display font-semibold text-zinc-900 dark:text-white mb-6">The Next Horizon: Coming Soon</h3>
+                <h2 className="text-brand-500 font-medium tracking-widest uppercase text-sm mb-3">Future Vision</h2>
+                <h3 className="text-4xl md:text-5xl font-display font-semibold text-zinc-900 dark:text-white mb-6">The Next Horizon:</h3>
                 <p className="text-zinc-600 dark:text-zinc-400 text-lg mb-8 leading-relaxed">
                   We are currently engineering a ground-breaking electric motorcycle platform designed to shatter the barriers to EV adoption. Born from the conviction that safety and sustainability should not be luxury assets.
                 </p>
