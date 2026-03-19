@@ -167,10 +167,10 @@ export default function App() {
               className="pr-0 lg:pr-8"
             >
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] leading-[1.1] font-display font-bold mb-4 md:mb-6 text-white tracking-tight max-w-4xl">
-                Accelerating Britain's <span className="text-brand-500">Electric Transition</span>
+                Accelerating World's <span className="text-brand-500">Electric Transition</span>
               </h1>
               <p className="text-base sm:text-lg md:text-xl text-zinc-300 mb-8 md:mb-10 max-w-2xl leading-relaxed font-light">
-                Premium electric mobility engineered for everyday riders.
+                As the world moves toward net-zero by 2050, premium electric mobility engineered for everyday riders.
               </p>
               
               <div className="w-16 h-1 bg-brand-500 mb-10"></div>
@@ -281,7 +281,7 @@ export default function App() {
                   { name: 'Product Development Advisory', desc: 'Design validation, engineering feasibility, and go-to-market strategy.' },
                   { name: 'Manufacturing Optimisation', desc: 'Plant setup, supply chain design, and cost efficiency programmes.' },
                   { name: 'Sales & Distribution Strategy', desc: 'Dealership frameworks and digital-first distribution models.' },
-                  { name: 'Regulatory & Policy Alignment', desc: 'UK and EU compliance requirements, subsidies, and certification.' }
+                  { name: 'Regulatory & Policy Alignment', desc: 'UK, EU and Other global markets compliance requirements, subsidies, and certification.' }
                 ]
               }
             ].map((pillar, i) => (
@@ -342,6 +342,7 @@ export default function App() {
                   </div>
                 </div>
                 <div className="px-2 flex flex-col flex-grow">
+                  <p className="text-brand-400 font-medium tracking-wide uppercase text-sm mb-3">Global Mobility and Enterprise Growth Leader</p>
                   <div className="flex flex-wrap gap-2 md:max-w-xs">
                     <span className="px-3 py-1.5 bg-zinc-900/50 border border-zinc-800 rounded-full text-xs text-zinc-400 font-medium">MBA, London Business School</span>
                     <span className="px-3 py-1.5 bg-zinc-900/50 border border-zinc-800 rounded-full text-xs text-zinc-400 font-medium">B.E. Electrical Engineering</span>
@@ -368,6 +369,7 @@ export default function App() {
                   </div>
                 </div>
                 <div className="px-2 flex flex-col flex-grow">
+                  <p className="text-brand-400 font-medium tracking-wide uppercase text-sm mb-3">Global Mobility & Enterprise Leader</p>
                   <div className="flex flex-wrap gap-2">
                     <span className="px-3 py-1.5 bg-zinc-900/50 border border-zinc-800 rounded-full text-xs text-zinc-400 font-medium">MS Automotive Engineering, University of Leeds</span>
                     <span className="px-3 py-1.5 bg-zinc-900/50 border border-zinc-800 rounded-full text-xs text-zinc-400 font-medium">B.E. Mechanical Engineering</span>
@@ -384,12 +386,12 @@ export default function App() {
             <div className="mt-24 mb-32 w-full">
               <div className="bg-zinc-900/60 border border-zinc-800/80 rounded-3xl p-8 md:p-12 backdrop-blur-sm">
                 <p className="text-zinc-300 leading-relaxed">
-                  Ashish (former CEO, Jawa Yezdi BSA; MD, Triumph Motorcycles; Director, Royal Enfield Europe) and Imran (former Head of R&D, Jawa Yezdi BSA; Head of Engineering at Bajaj, KTM) bring 60+ years of combined leadership in reviving heritage brands and scaling global mobility businesses. Their shared technical expertise in AI-integrated vehicle systems fuels future-ready platform industrialisation. With combined strengths in product strategy, product engineering, strategic go-to-market execution, and rigorous Customer Acquisition Cost (CAC) optimisation tailored to the UK and EU markets, they empower Fulcrum Mobility to deliver scalable, commercially viable electric two-wheelers that balance advanced technology with accessible pricing.
+                  Ashish and Imran bring 60+ years of combined leadership in reviving heritage brands and scaling global mobility businesses. Their shared technical expertise in AI-integrated vehicle systems fuels future-ready platform industrialisation. With combined strengths in product strategy, product engineering, strategic go-to-market execution, and rigorous Customer Acquisition Cost (CAC) optimisation tailored to the UK and EU markets, they empower Fulcrum Mobility to deliver scalable, commercially viable electric two-wheelers that balance advanced technology with accessible pricing.
                 </p>
               </div>
             </div>
 
-            {/* Successful Projects UK */}
+            {/* Successful Projects Delivered Globally */}
             <div className="mb-16 relative group">
               {/* Glow effect */}
               <div className="absolute -inset-1 bg-gradient-to-r from-brand-500/20 via-brand-400/20 to-brand-500/20 rounded-[2.5rem] blur-xl opacity-70 group-hover:opacity-100 transition-opacity duration-500 transform-gpu"></div>
@@ -401,7 +403,7 @@ export default function App() {
                     Proven Track Record
                   </div>
                   <h3 className="text-3xl md:text-4xl font-display font-semibold text-white">
-                    Successful Projects <span className="text-brand-500">Delivered in UK</span>
+                    Successful Projects <span className="text-brand-500">Delivered Globally</span>
                   </h3>
                 </div>
 
@@ -421,20 +423,42 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {[
-                    { name: 'APC16 - HV, Performance Heritage EV Motorcycle', tags: ['Planning', 'Design', 'Engineering', 'Industrialization', 'Launch', 'Distribution'] },
-                    { name: '50CC Single Cylinder Heritage Motorcycle', tags: ['Planning', 'Design', 'Engineering', 'Industrialization', 'Launch', 'Distribution'] },
-                    { name: '334CC Single Cylinder Modern Classic Motorcycle', tags: ['Planning', 'Design', 'Engineering', 'Industrialization', 'Launch', 'Distribution'] },
-                    { name: '650 CC Single Cylinder Scrambler Motorcycle', tags: ['Planning', 'Design', 'Engineering', 'Industrialization', 'Launch', 'Distribution'] },
-                  ].map((project, i) => (
-                    <div key={i} className="bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-6 hover:border-brand-500/50 transition-colors flex flex-col justify-center">
-                      <div className="flex items-center gap-3">
-                        <CheckCircle size={20} className="text-brand-500 flex-shrink-0" />
-                        <h4 className="text-lg font-display font-medium text-white">{project.name}</h4>
-                      </div>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                  {/* UK Market Column */}
+                  <div>
+                    <h4 className="text-2xl font-display font-semibold text-white mb-8">UK Market</h4>
+                    <div className="grid grid-cols-1 gap-4">
+                      {[
+                        'APC16 - HV, Performance Heritage EV Motorcycle',
+                        '652CC Single Cylinder Heritage Motorcycle',
+                        '334CC Single Cylinder Modern Classic Motorcycle',
+                        '652 CC Single Cylinder Scrambler Motorcycle'
+                      ].map((project, i) => (
+                        <div key={i} className="bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-6 hover:border-brand-500/50 transition-colors flex items-start gap-3">
+                          <CheckCircle size={20} className="text-brand-500 flex-shrink-0 mt-1" />
+                          <h5 className="text-base font-display font-medium text-white">{project}</h5>
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  </div>
+
+                  {/* Global Market Column */}
+                  <div>
+                    <h4 className="text-2xl font-display font-semibold text-white mb-8">Global Market</h4>
+                    <div className="grid grid-cols-1 gap-4">
+                      {[
+                        '1500+ Distribution setup & Strategic tie-ups with global OEMs towards technology sharing',
+                        'Strategic tie-ups with global universities – UK, Austria, Dubai, India & KSA',
+                        '100+ Vehicle platforms delivered – EV, ICE, 2,3,4 wheelers & Global supply chain partnerships',
+                        'Strategic tie-ups with consulting/design houses & Compliance expertise – UK, EU, India, GCC, America, SEA'
+                      ].map((item, i) => (
+                        <div key={i} className="bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-6 hover:border-brand-500/50 transition-colors flex items-start gap-3">
+                          <CheckCircle size={20} className="text-brand-500 flex-shrink-0 mt-1" />
+                          <h5 className="text-base font-display font-medium text-white">{item}</h5>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
