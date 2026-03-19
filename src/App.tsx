@@ -170,7 +170,7 @@ export default function App() {
                 Accelerating World's <span className="text-brand-500">Electric Transition</span>
               </h1>
               <p className="text-base sm:text-lg md:text-xl text-zinc-300 mb-8 md:mb-10 max-w-2xl leading-relaxed font-light">
-                As the world moves toward net-zero by 2050, premium electric mobility engineered for everyday riders.
+                Premium electric mobility engineered for everyday riders.
               </p>
               
               <div className="w-16 h-1 bg-brand-500 mb-10"></div>
@@ -197,7 +197,7 @@ export default function App() {
               <div className="relative z-10 bg-zinc-900/80 backdrop-blur-xl transform-gpu border border-zinc-700/50 p-8 rounded-3xl shadow-2xl">
                 <h3 className="font-display text-2xl font-medium mb-4 text-white">A Defining Moment</h3>
                 <p className="text-zinc-300 mb-6 text-base leading-relaxed">
-                  As the UK moves toward net-zero by 2050, with transport decarbonisation at its core, the shift to electric mobility across all vehicle categories is accelerating. This isn't merely regulatory compliance—it represents a fundamental shift in how we move, work, and live in increasingly congested urban environments.
+                  As the world moves toward net-zero by 2050, with transport decarbonisation at its core, the shift to electric mobility across all vehicle categories is accelerating. This isn't merely regulatory compliance—it represents a fundamental shift in how we move, work, and live in increasingly congested urban environments.
                 </p>
                 <ul className="space-y-3">
                   {['Technical excellence with commercial pragmatism', 'British engineering heritage', 'Advanced technology with accessible pricing'].map((item, i) => (
@@ -227,7 +227,7 @@ export default function App() {
               <div className="relative z-10 bg-zinc-900/80 backdrop-blur-xl transform-gpu border border-zinc-700/50 p-8 rounded-3xl shadow-2xl">
                 <h3 className="font-display text-2xl font-medium mb-4 text-white">A Defining Moment</h3>
                 <p className="text-zinc-300 mb-6 text-base leading-relaxed">
-                  As the UK moves toward net-zero by 2050, with transport decarbonisation at its core, the shift to electric mobility across all vehicle categories is accelerating. This isn't merely regulatory compliance—it represents a fundamental shift in how we move, work, and live in increasingly congested urban environments.
+                  As the world moves toward net-zero by 2050, with transport decarbonisation at its core, the shift to electric mobility across all vehicle categories is accelerating. This isn't merely regulatory compliance—it represents a fundamental shift in how we move, work, and live in increasingly congested urban environments.
                 </p>
                 <ul className="space-y-3">
                   {['Technical excellence with commercial pragmatism', 'British engineering heritage', 'Advanced technology with accessible pricing'].map((item, i) => (
@@ -342,7 +342,7 @@ export default function App() {
                   </div>
                 </div>
                 <div className="px-2 flex flex-col flex-grow">
-                  <p className="text-brand-400 font-medium tracking-wide uppercase text-sm mb-3">Global Mobility and Enterprise Growth Leader</p>
+                  <p className="text-brand-400 font-medium tracking-wide uppercase text-sm mb-3">Global Mobility & Enterprise Growth Leader</p>
                   <div className="flex flex-wrap gap-2 md:max-w-xs">
                     <span className="px-3 py-1.5 bg-zinc-900/50 border border-zinc-800 rounded-full text-xs text-zinc-400 font-medium">MBA, London Business School</span>
                     <span className="px-3 py-1.5 bg-zinc-900/50 border border-zinc-800 rounded-full text-xs text-zinc-400 font-medium">B.E. Electrical Engineering</span>
@@ -426,7 +426,9 @@ export default function App() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
                   {/* UK Market Column */}
                   <div>
-                    <h4 className="text-2xl font-display font-semibold text-white mb-8">UK Market</h4>
+                    <div className="text-center mb-8">
+                      <h4 className="text-2xl font-display font-semibold text-white pb-3 inline-block border-b-2 border-brand-500">UK Market</h4>
+                    </div>
                     <div className="grid grid-cols-1 gap-4">
                       {[
                         'APC16 - HV, Performance Heritage EV Motorcycle',
@@ -444,7 +446,9 @@ export default function App() {
 
                   {/* Global Market Column */}
                   <div>
-                    <h4 className="text-2xl font-display font-semibold text-white mb-8">Global Market</h4>
+                    <div className="text-center mb-8">
+                      <h4 className="text-2xl font-display font-semibold text-white pb-3 inline-block border-b-2 border-brand-500">Global Market</h4>
+                    </div>
                     <div className="grid grid-cols-1 gap-4">
                       {[
                         '1500+ Distribution setup & Strategic tie-ups with global OEMs towards technology sharing',
@@ -647,7 +651,7 @@ export default function App() {
           <div className="w-full max-w-[100rem] mx-auto px-6 md:px-12 lg:px-20">
             <div className="grid md:grid-cols-2 gap-16 items-center">
               <div className="order-2 md:order-1">
-                <h2 className="text-brand-500 font-medium tracking-widest uppercase text-sm mb-3">Future Vision</h2>
+                <h2 className="text-brand-500 font-medium tracking-widest uppercase text-sm mb-3">The Next Horizon:</h2>
                 <h3 className="text-4xl md:text-5xl font-display font-semibold text-zinc-900 dark:text-white mb-6">The Next Horizon: Coming Soon</h3>
                 <p className="text-zinc-600 dark:text-zinc-400 text-lg mb-8 leading-relaxed">
                   We are currently engineering a ground-breaking electric motorcycle platform designed to shatter the barriers to EV adoption. Born from the conviction that safety and sustainability should not be luxury assets.
