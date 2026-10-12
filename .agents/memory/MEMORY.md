@@ -1,0 +1,1 @@
+- [Temporary server ports](temporary-server-ports.md) — alternate-port startup checks can auto-add port mappings; capture original config and remove test-only mappings.
