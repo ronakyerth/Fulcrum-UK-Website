@@ -69,6 +69,6 @@ localPort = 5054
 externalPort = 4200
 
 [deployment]
-deploymentTarget = "cloudrun"
+deploymentTarget = "autoscale"
 build = ["npm", "run", "build"]
 run = ["npm", "run", "start"]
